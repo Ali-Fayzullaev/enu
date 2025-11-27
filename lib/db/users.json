@@ -1,0 +1,54 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "email": "author1@example.com",
+      "firstName": "Иван",
+      "lastName": "Петров",
+      "orcid": "0000-0002-1825-0097",
+      "affiliation": "Московский государственный университет",
+      "role": "author",
+      "status": "active",
+      "expertise": ["медицинская антропология", "культурная медицина"],
+      "createdAt": "2024-01-15T10:00:00Z",
+      "updatedAt": "2024-11-27T05:00:00Z"
+    },
+    {
+      "id": "2", 
+      "email": "reviewer1@example.com",
+      "firstName": "Елена",
+      "lastName": "Смирнова",
+      "orcid": "0000-0003-2234-5678",
+      "affiliation": "Санкт-Петербургский государственный университет",
+      "role": "reviewer",
+      "status": "active",
+      "expertise": ["медицинская антропология", "этномедицина", "медицинская социология"],
+      "createdAt": "2024-02-10T09:30:00Z",
+      "updatedAt": "2024-11-25T14:20:00Z"
+    },
+    {
+      "id": "3",
+      "email": "editor1@ejmca.org", 
+      "firstName": "Александр",
+      "lastName": "Козлов",
+      "orcid": "0000-0001-9876-5432",
+      "affiliation": "European University",
+      "role": "editor",
+      "status": "active",
+      "expertise": ["медицинская антропология", "биомедицинская антропология"],
+      "createdAt": "2024-01-01T00:00:00Z",
+      "updatedAt": "2024-11-27T08:15:00Z"
+    },
+    {
+      "id": "4",
+      "email": "admin@ejmca.org",
+      "firstName": "Мария",
+      "lastName": "Волкова", 
+      "affiliation": "EJMCA Editorial Office",
+      "role": "admin",
+      "status": "active",
+      "createdAt": "2024-01-01T00:00:00Z",
+      "updatedAt": "2024-11-27T08:15:00Z"
+    }
+  ]
+}

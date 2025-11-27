@@ -1,0 +1,132 @@
+{
+  "reviews": [
+    {
+      "id": "rev_001",
+      "articleId": "art_2024_001",
+      "reviewerId": "2",
+      "roundNumber": 1,
+      "status": "in_progress",
+      "assignedDate": "2024-11-03T09:00:00Z",
+      "dueDate": "2024-12-03T23:59:59Z",
+      "timeExtensions": 0,
+      "isAnonymous": true
+    },
+    {
+      "id": "rev_002", 
+      "articleId": "art_2024_001",
+      "reviewerId": "5",
+      "roundNumber": 1,
+      "status": "pending",
+      "assignedDate": "2024-11-03T09:00:00Z",
+      "dueDate": "2024-12-03T23:59:59Z",
+      "timeExtensions": 0,
+      "isAnonymous": true
+    },
+    {
+      "id": "rev_003",
+      "articleId": "art_2024_002", 
+      "reviewerId": "2",
+      "roundNumber": 1,
+      "status": "completed",
+      "decision": "major_revision",
+      "overallScore": 3,
+      "criteriaScores": [
+        {
+          "criteria": "originality",
+          "score": 4,
+          "comment": "Оригинальная тема, интересный подход"
+        },
+        {
+          "criteria": "methodology", 
+          "score": 2,
+          "comment": "Методология недостаточно проработана"
+        },
+        {
+          "criteria": "results",
+          "score": 3,
+          "comment": "Результаты интересные, но требуют лучшей структуризации"
+        },
+        {
+          "criteria": "discussion",
+          "score": 3,
+          "comment": "Обсуждение поверхностное, нужен более глубокий анализ"
+        },
+        {
+          "criteria": "references",
+          "score": 4,
+          "comment": "Хорошая библиография"
+        },
+        {
+          "criteria": "presentation", 
+          "score": 3,
+          "comment": "Изложение в целом понятное"
+        },
+        {
+          "criteria": "significance",
+          "score": 4,
+          "comment": "Значимая работа для области"
+        }
+      ],
+      "confidentialComments": "Статья имеет потенциал, но требует серьезной доработки методологической части. Рекомендую дать автору возможность исправить недочеты.",
+      "authorComments": "Уважаемые авторы, ваша работа посвящена важной и интересной теме. Однако есть ряд существенных замечаний:\n\n1. Методологическая часть требует более детального описания. Необходимо четко указать критерии отбора информантов, методы сбора и анализа данных.\n\n2. Результаты нуждаются в лучшей структуризации. Рекомендую выделить основные тематические блоки.\n\n3. Обсуждение следует углубить, особенно в части сравнения с данными других исследований.\n\n4. Некоторые утверждения требуют дополнительного обоснования.",
+      "assignedDate": "2024-10-17T10:00:00Z",
+      "dueDate": "2024-11-17T23:59:59Z",
+      "submittedDate": "2024-11-15T14:00:00Z",
+      "timeExtensions": 0,
+      "isAnonymous": true
+    },
+    {
+      "id": "rev_004",
+      "articleId": "art_2024_002",
+      "reviewerId": "6", 
+      "roundNumber": 1,
+      "status": "completed",
+      "decision": "minor_revision",
+      "overallScore": 4,
+      "criteriaScores": [
+        {
+          "criteria": "originality",
+          "score": 5,
+          "comment": "Очень оригинальное исследование"
+        },
+        {
+          "criteria": "methodology",
+          "score": 4,
+          "comment": "Хорошая методология, небольшие уточнения"
+        },
+        {
+          "criteria": "results",
+          "score": 4,
+          "comment": "Интересные результаты"
+        },
+        {
+          "criteria": "discussion",
+          "score": 4,
+          "comment": "Хорошее обсуждение"
+        },
+        {
+          "criteria": "references",
+          "score": 3,
+          "comment": "Нужны дополнительные источники"
+        },
+        {
+          "criteria": "presentation",
+          "score": 4,
+          "comment": "Хорошо написано"
+        },
+        {
+          "criteria": "significance",
+          "score": 5,
+          "comment": "Очень значимая работа"
+        }
+      ],
+      "confidentialComments": "Отличная статья, рекомендую к принятию с незначительными правками.",
+      "authorComments": "Поздравляю с интересным исследованием! Есть несколько мелких замечаний:\n\n1. Дополните список литературы современными зарубежными источниками.\n\n2. В разделе «Методы» уточните процедуру получения информированного согласия.\n\n3. Рисунок 2 нуждается в лучшем качестве.\n\nВ целом работа готова к публикации после устранения этих мелких недочетов.",
+      "assignedDate": "2024-10-17T10:00:00Z",
+      "dueDate": "2024-11-17T23:59:59Z", 
+      "submittedDate": "2024-11-10T16:30:00Z",
+      "timeExtensions": 0,
+      "isAnonymous": true
+    }
+  ]
+}

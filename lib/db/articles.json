@@ -1,0 +1,171 @@
+{
+  "articles": [
+    {
+      "id": "art_2024_001",
+      "title": "Медицинская антропология в современной России: теоретические подходы и методологические проблемы",
+      "abstract": "В статье рассматриваются современные теоретические подходы к медицинской антропологии в российском контексте. Анализируются методологические проблемы, возникающие при изучении медицинских практик через призму антропологического знания. Особое внимание уделяется вопросам интеграции традиционных и биомедицинских подходов к здоровью и болезни.",
+      "keywords": ["медицинская антропология", "методология", "Россия", "здоровье", "биомедицина"],
+      "type": "research",
+      "status": "under_review",
+      "category": "Теоретическая антропология",
+      "authors": [
+        {
+          "id": "auth_001",
+          "firstName": "Иван",
+          "lastName": "Петров",
+          "email": "author1@example.com",
+          "affiliation": "Московский государственный университет",
+          "orcid": "0000-0002-1825-0097",
+          "isCorresponding": true,
+          "order": 1
+        }
+      ],
+      "correspondingAuthor": {
+        "id": "auth_001",
+        "firstName": "Иван", 
+        "lastName": "Петров",
+        "email": "author1@example.com",
+        "affiliation": "Московский государственный университет",
+        "orcid": "0000-0002-1825-0097",
+        "isCorresponding": true,
+        "order": 1
+      },
+      "submittedBy": "1",
+      "files": {
+        "manuscriptForReview": "/uploads/art_2024_001/manuscript_anonymous.pdf",
+        "manuscriptWithAuthorInfo": "/uploads/art_2024_001/manuscript_full.pdf",
+        "supplementaryFiles": ["/uploads/art_2024_001/tables.xlsx", "/uploads/art_2024_001/figures.zip"],
+        "coverLetter": "/uploads/art_2024_001/cover_letter.pdf"
+      },
+      "submissionDate": "2024-11-01T14:30:00Z",
+      "lastModified": "2024-11-27T09:15:00Z",
+      "reviewDeadline": "2024-12-15T23:59:59Z",
+      "assignedEditor": "3",
+      "plagiarismCheck": {
+        "status": "completed",
+        "percentage": 8.5,
+        "reportUrl": "/plagiarism/art_2024_001_turnitin_report.pdf",
+        "checkedAt": "2024-11-02T10:00:00Z"
+      },
+      "reviewRounds": [
+        {
+          "roundNumber": 1,
+          "startDate": "2024-11-03T09:00:00Z",
+          "reviews": ["rev_001", "rev_002"]
+        }
+      ],
+      "timeline": [
+        {
+          "status": "submitted",
+          "timestamp": "2024-11-01T14:30:00Z",
+          "note": "Статья подана автором"
+        },
+        {
+          "status": "checking_plagiarism", 
+          "timestamp": "2024-11-02T09:00:00Z",
+          "note": "Запущена проверка на плагиат"
+        },
+        {
+          "status": "editor_assigned",
+          "timestamp": "2024-11-02T15:00:00Z",
+          "note": "Назначен редактор: А. Козлов"
+        },
+        {
+          "status": "under_review",
+          "timestamp": "2024-11-03T09:00:00Z", 
+          "note": "Отправлена на рецензирование"
+        }
+      ]
+    },
+    {
+      "id": "art_2024_002",
+      "title": "Культурные аспекты восприятия боли в традиционных сообществах Сибири",
+      "abstract": "Исследование культурных факторов, влияющих на восприятие и интерпретацию боли в традиционных сообществах коренных народов Сибири. На основе этнографических данных анализируются различия в понимании природы боли и стратегиях ее преодоления.",
+      "keywords": ["боль", "культура", "Сибирь", "коренные народы", "этномедицина"],
+      "type": "research",
+      "status": "revision_required",
+      "category": "Этномедицина",
+      "authors": [
+        {
+          "id": "auth_002",
+          "firstName": "Анна",
+          "lastName": "Соколова", 
+          "email": "a.sokolova@uni.ru",
+          "affiliation": "Новосибирский государственный университет",
+          "orcid": "0000-0003-1234-5678",
+          "isCorresponding": true,
+          "order": 1
+        }
+      ],
+      "correspondingAuthor": {
+        "id": "auth_002",
+        "firstName": "Анна",
+        "lastName": "Соколова",
+        "email": "a.sokolova@uni.ru", 
+        "affiliation": "Новосибирский государственный университет",
+        "orcid": "0000-0003-1234-5678",
+        "isCorresponding": true,
+        "order": 1
+      },
+      "submittedBy": "1",
+      "files": {
+        "manuscriptForReview": "/uploads/art_2024_002/manuscript_anonymous.pdf",
+        "manuscriptWithAuthorInfo": "/uploads/art_2024_002/manuscript_full.pdf",
+        "supplementaryFiles": ["/uploads/art_2024_002/interview_transcripts.zip"],
+        "coverLetter": "/uploads/art_2024_002/cover_letter.pdf"
+      },
+      "submissionDate": "2024-10-15T11:20:00Z",
+      "lastModified": "2024-11-20T16:45:00Z",
+      "revisionDeadline": "2024-12-20T23:59:59Z",
+      "assignedEditor": "3",
+      "plagiarismCheck": {
+        "status": "completed",
+        "percentage": 12.3,
+        "reportUrl": "/plagiarism/art_2024_002_turnitin_report.pdf", 
+        "checkedAt": "2024-10-16T14:30:00Z"
+      },
+      "reviewRounds": [
+        {
+          "roundNumber": 1,
+          "startDate": "2024-10-17T10:00:00Z",
+          "endDate": "2024-11-20T16:45:00Z",
+          "reviews": ["rev_003", "rev_004"],
+          "editorDecision": "major_revision",
+          "editorComments": "Статья требует существенной доработки методологической части и более глубокого анализа культурных различий."
+        }
+      ],
+      "timeline": [
+        {
+          "status": "submitted",
+          "timestamp": "2024-10-15T11:20:00Z",
+          "note": "Статья подана автором"
+        },
+        {
+          "status": "checking_plagiarism",
+          "timestamp": "2024-10-16T09:00:00Z",
+          "note": "Запущена проверка на плагиат"
+        },
+        {
+          "status": "editor_assigned",
+          "timestamp": "2024-10-16T15:00:00Z",
+          "note": "Назначен редактор: А. Козлов"
+        },
+        {
+          "status": "under_review",
+          "timestamp": "2024-10-17T10:00:00Z",
+          "note": "Отправлена на рецензирование"
+        },
+        {
+          "status": "reviews_completed", 
+          "timestamp": "2024-11-15T14:00:00Z",
+          "note": "Получены все рецензии"
+        },
+        {
+          "status": "revision_required",
+          "timestamp": "2024-11-20T16:45:00Z",
+          "note": "Требуется крупная доработка"
+        }
+      ]
+    }
+  ]
+}

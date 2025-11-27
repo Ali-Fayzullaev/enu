@@ -30,12 +30,16 @@ export interface User {
 export enum ArticleStatus {
   DRAFT = 'draft',
   SUBMITTED = 'submitted',
+  CHECKING_PLAGIARISM = 'checking_plagiarism',
+  EDITOR_ASSIGNED = 'editor_assigned',
   UNDER_REVIEW = 'under_review',
+  REVIEWS_COMPLETED = 'reviews_completed',
   REVISION_REQUIRED = 'revision_required',
-  REVISED = 'revised',
+  REVISED_VERSION_SUBMITTED = 'revised_version_submitted',
   ACCEPTED = 'accepted',
-  REJECTED = 'rejected',
+  LAYOUT_PROOFREADING = 'layout_proofreading',
   PUBLISHED = 'published',
+  REJECTED = 'rejected',
   WITHDRAWN = 'withdrawn'
 }
 
@@ -65,11 +69,17 @@ export interface Article {
   keywords: string[];
   type: ArticleType;
   status: ArticleStatus;
+  category: string; // Тематика/рубрика
   authors: ArticleAuthor[];
   correspondingAuthor: ArticleAuthor;
   submittedBy: string; // User ID
-  manuscriptFile?: string; // File path/URL
-  supplementaryFiles?: string[]; // File paths/URLs
+  assignedEditor?: string; // Editor ID
+  files: {
+    manuscriptForReview: string; // Anonymous version
+    manuscriptWithAuthorInfo: string; // Full version
+    supplementaryFiles?: string[];
+    coverLetter?: string;
+  };
   submissionDate: Date;
   lastModified: Date;
   reviewDeadline?: Date;
@@ -80,8 +90,20 @@ export interface Article {
   issue?: number;
   pages?: string;
   reviewRounds: ReviewRound[];
+  plagiarismCheck?: {
+    status: 'pending' | 'in_progress' | 'completed' | 'failed';
+    percentage?: number;
+    reportUrl?: string;
+    checkedAt?: Date;
+  };
+  timeline: {
+    status: string;
+    timestamp: Date;
+    note?: string;
+  }[];
   editorNotes?: string;
   withdrawalReason?: string;
+  isOriginalityConfirmed: boolean;
 }
 
 // Review types
@@ -296,4 +318,61 @@ export interface Notification {
   actionUrl?: string;
   articleId?: string;
   reviewId?: string;
+}
+
+// Journal and Issues
+export interface Issue {
+  id: string;
+  volume: number;
+  number: number;
+  year: number;
+  title: string;
+  coverImage?: string;
+  publishedDate?: Date;
+  status: 'in_preparation' | 'published';
+  articles: string[]; // Article IDs
+  editorialTeam: {
+    editorInChief: string;
+    associateEditors: string[];
+    managingEditor: string;
+  };
+}
+
+export interface Category {
+  id: string;
+  name: string;
+  description: string;
+}
+
+export interface CitationFormat {
+  ieee: string;
+  apa: string;
+  chicago: string;
+  harvard: string;
+  gost: string;
+}
+
+// Plagiarism check
+export interface PlagiarismReport {
+  id: string;
+  articleId: string;
+  percentage: number;
+  reportUrl: string;
+  checkedAt: Date;
+  status: 'clean' | 'suspicious' | 'problematic';
+}
+
+// Enhanced article submission
+export interface ArticleSubmissionForm {
+  title: string;
+  abstract: string;
+  keywords: string[];
+  type: ArticleType;
+  category: string;
+  authors: Omit<ArticleAuthor, 'id'>[];
+  manuscriptForReview: File; // Anonymous
+  manuscriptWithAuthorInfo: File; // Full
+  supplementaryFiles: File[];
+  coverLetter?: string;
+  isOriginalityConfirmed: boolean;
 }

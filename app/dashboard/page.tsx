@@ -4,9 +4,7 @@ import React from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { UserRole } from '@/types';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
-import { AuthorDashboard } from '@/components/dashboards/AuthorDashboard';
-import { ReviewerDashboard } from '@/components/dashboards/ReviewerDashboard';
-// import { EditorDashboard } from '@/components/dashboards/EditorDashboard';
+import DashboardOverview from '@/components/dashboard/DashboardOverview';
 
 export default function DashboardPage() {
   const { user, isAuthenticated, isLoading } = useAuth();
@@ -35,36 +33,8 @@ export default function DashboardPage() {
   }
 
   const renderDashboard = () => {
-    switch (user.role) {
-      case UserRole.AUTHOR:
-        return <AuthorDashboard />;
-      case UserRole.REVIEWER:
-        return <ReviewerDashboard />;
-      case UserRole.EDITOR:
-      case UserRole.ADMIN:
-        // return <EditorDashboard />;
-        return (
-          <div className="text-center py-12">
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">
-              Панель редактора
-            </h2>
-            <p className="text-gray-600">
-              Панель управления для редактора находится в разработке.
-            </p>
-          </div>
-        );
-      default:
-        return (
-          <div className="text-center py-12">
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">
-              Неизвестная роль
-            </h2>
-            <p className="text-gray-600">
-              Обратитесь к администратору для настройки прав доступа.
-            </p>
-          </div>
-        );
-    }
+    // Временно показываем общую панель управления для всех ролей
+    return <DashboardOverview />;
   };
 
   return (

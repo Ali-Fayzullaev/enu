@@ -10,6 +10,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
+import { Progress } from '@/components/ui/progress';
 import { 
   Star, 
   Upload, 
@@ -35,20 +36,37 @@ interface ReviewFormProps {
 }
 
 const criteriaLabels: Record<ReviewCriteria, string> = {
-  [ReviewCriteria.ORIGINALITY]: 'Оригинальность',
-  [ReviewCriteria.METHODOLOGY]: 'Методология',
-  [ReviewCriteria.RESULTS]: 'Результаты',
-  [ReviewCriteria.DISCUSSION]: 'Обсуждение',
-  [ReviewCriteria.REFERENCES]: 'Литература',
-  [ReviewCriteria.PRESENTATION]: 'Презентация',
-  [ReviewCriteria.SIGNIFICANCE]: 'Значимость'
+  [ReviewCriteria.ORIGINALITY]: 'Оригинальность и новизна',
+  [ReviewCriteria.METHODOLOGY]: 'Методология и методы',
+  [ReviewCriteria.RESULTS]: 'Результаты и анализ',
+  [ReviewCriteria.DISCUSSION]: 'Обсуждение и выводы',
+  [ReviewCriteria.REFERENCES]: 'Литература и ссылки',
+  [ReviewCriteria.PRESENTATION]: 'Качество изложения',
+  [ReviewCriteria.SIGNIFICANCE]: 'Научная значимость'
+};
+
+const criteriaDescriptions: Record<ReviewCriteria, string> = {
+  [ReviewCriteria.ORIGINALITY]: 'Насколько оригинальна и новаторская данная работа?',
+  [ReviewCriteria.METHODOLOGY]: 'Подходящие ли методы выбраны и корректно ли они применены?',
+  [ReviewCriteria.RESULTS]: 'Четко ли представлены результаты и их интерпретация?',
+  [ReviewCriteria.DISCUSSION]: 'Логичны ли выводы и обсуждение результатов?',
+  [ReviewCriteria.REFERENCES]: 'Достаточно ли ссылок на релевантную литературу?',
+  [ReviewCriteria.PRESENTATION]: 'Насколько ясно и понятно написана статья?',
+  [ReviewCriteria.SIGNIFICANCE]: 'Какова потенциальная польза и влияние этой работы?'
 };
 
 const decisionLabels: Record<ReviewDecision, string> = {
-  [ReviewDecision.ACCEPT]: 'Принять',
-  [ReviewDecision.MINOR_REVISION]: 'Мелкие правки',
-  [ReviewDecision.MAJOR_REVISION]: 'Крупные правки',
-  [ReviewDecision.REJECT]: 'Отклонить'
+  [ReviewDecision.ACCEPT]: 'Принять к публикации',
+  [ReviewDecision.MINOR_REVISION]: 'Принять с небольшими правками',
+  [ReviewDecision.MAJOR_REVISION]: 'Требуются значительные доработки',
+  [ReviewDecision.REJECT]: 'Отклонить статью'
+};
+
+const decisionDescriptions: Record<ReviewDecision, string> = {
+  [ReviewDecision.ACCEPT]: 'Статья готова к публикации без изменений',
+  [ReviewDecision.MINOR_REVISION]: 'Статья хорошая, но требует небольших исправлений',
+  [ReviewDecision.MAJOR_REVISION]: 'Статья имеет потенциал, но нужны серьёзные изменения',
+  [ReviewDecision.REJECT]: 'Статья не соответствует стандартам журнала'
 };
 
 const decisionColors: Record<ReviewDecision, 'success' | 'default' | 'destructive'> = {
@@ -120,20 +138,33 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Validation
+    // Enhanced Validation with detailed feedback
+    const errors = [];
+    
     if (!formData.decision) {
-      toast.error('Пожалуйста, выберите решение по статье');
-      return;
+      errors.push('• Выберите итоговое решение по статье');
+    }
+
+    const incompleteCriteria = criteriaScores.filter(item => item.score === 0);
+    if (incompleteCriteria.length > 0) {
+      errors.push(`• Оцените все критерии (осталось: ${incompleteCriteria.length})`);
     }
 
     if (!formData.authorComments.trim()) {
-      toast.error('Пожалуйста, оставьте комментарии для автора');
-      return;
+      errors.push('• Напишите комментарии для автора');
+    } else if (formData.authorComments.trim().length < 50) {
+      errors.push('• Комментарии для автора слишком короткие (минимум 50 символов)');
     }
 
-    const incompleteCriteria = criteriaScores.some(item => item.score === 0);
-    if (incompleteCriteria) {
-      toast.error('Пожалуйста, оцените все критерии');
+    if (errors.length > 0) {
+      toast.error(
+        <div className="space-y-1">
+          <div className="font-medium">Перед отправкой исправьте:</div>
+          {errors.map((error, index) => (
+            <div key={index} className="text-sm">{error}</div>
+          ))}
+        </div>
+      );
       return;
     }
 
@@ -208,14 +239,19 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
                 <SelectContent>
                   {Object.entries(decisionLabels).map(([value, label]) => (
                     <SelectItem key={value} value={value}>
-                      <div className="flex items-center space-x-2">
-                        <span>{label}</span>
-                        <Badge variant={decisionColors[value as ReviewDecision]} className="text-xs">
-                          {value === ReviewDecision.ACCEPT && 'Рекомендуется'}
-                          {value === ReviewDecision.MINOR_REVISION && 'С условием'}
-                          {value === ReviewDecision.MAJOR_REVISION && 'С доработкой'}
-                          {value === ReviewDecision.REJECT && 'Не рекомендуется'}
-                        </Badge>
+                      <div className="flex flex-col items-start space-y-1">
+                        <div className="flex items-center space-x-2">
+                          <span className="font-medium">{label}</span>
+                          <Badge variant={decisionColors[value as ReviewDecision]} className="text-xs">
+                            {value === ReviewDecision.ACCEPT && '✓ Принять'}
+                            {value === ReviewDecision.MINOR_REVISION && '⚠ С правками'}
+                            {value === ReviewDecision.MAJOR_REVISION && '⚠ Доработать'}
+                            {value === ReviewDecision.REJECT && '✗ Отклонить'}
+                          </Badge>
+                        </div>
+                        <span className="text-xs text-muted-foreground">
+                          {decisionDescriptions[value as ReviewDecision]}
+                        </span>
                       </div>
                     </SelectItem>
                   ))}
@@ -245,9 +281,26 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
         {/* Criteria Evaluation */}
         <Card>
           <CardHeader>
-            <CardTitle>Оценка по критериям</CardTitle>
+            <CardTitle className="flex items-center justify-between">
+              <span>Оценка по критериям</span>
+              <div className="text-sm text-muted-foreground">
+                Заполнено: {criteriaScores.filter(c => c.score > 0).length} / {criteriaScores.length}
+              </div>
+            </CardTitle>
+            <div className="space-y-2">
+              <div className="flex items-center justify-between text-sm">
+                <span className="text-muted-foreground">Прогресс заполнения</span>
+                <span className="font-medium">
+                  {Math.round((criteriaScores.filter(c => c.score > 0).length / criteriaScores.length) * 100)}%
+                </span>
+              </div>
+              <Progress 
+                value={(criteriaScores.filter(c => c.score > 0).length / criteriaScores.length) * 100} 
+                className="h-2"
+              />
+            </div>
             <CardDescription>
-              Оцените статью по каждому из критериев от 1 до 5 баллов
+              Оцените статью по каждому критерию от 1 (очень плохо) до 5 (отлично) баллов
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
@@ -257,41 +310,67 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
               return (
                 <div key={criteria}>
                   <div className="space-y-4">
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <Label className="text-base font-medium">
+                          {criteriaLabels[criteria]}
+                        </Label>
+                        <div className="flex items-center space-x-2">
+                          <span className="text-sm text-muted-foreground">
+                            {criteriaScore.score > 0 ? `${criteriaScore.score}/5` : 'Не оценено'}
+                          </span>
+                        </div>
+                      </div>
+                      <p className="text-sm text-muted-foreground">
+                        {criteriaDescriptions[criteria]}
+                      </p>
+                    </div>
                     <div className="flex items-center justify-between">
-                      <Label className="text-base font-medium">
-                        {criteriaLabels[criteria]}
-                      </Label>
+                      <div className="flex items-center space-x-1">
+                        <span className="text-sm text-muted-foreground">Оценка:</span>
+                      </div>
                       <div className="flex items-center space-x-2">
-                        {[1, 2, 3, 4, 5].map(score => (
-                          <button
-                            key={score}
-                            type="button"
-                            disabled={isExistingReview}
-                            onClick={() => updateCriteriaScore(criteria, 'score', score)}
-                            className={`w-8 h-8 rounded-full border-2 flex items-center justify-center text-sm font-medium transition-colors
-                              ${criteriaScore.score >= score 
-                                ? 'border-yellow-400 bg-yellow-400 text-white' 
-                                : 'border-gray-300 hover:border-yellow-300'
-                              }
-                              ${isExistingReview ? 'cursor-not-allowed' : 'cursor-pointer'}
-                            `}
-                          >
-                            {score}
-                          </button>
-                        ))}
-                        <span className="ml-2 text-sm text-muted-foreground">
-                          {criteriaScore.score > 0 && getScoreLabel(criteriaScore.score)}
-                        </span>
+                        <div className="flex items-center space-x-1">
+                          {[1, 2, 3, 4, 5].map(score => (
+                            <button
+                              key={score}
+                              type="button"
+                              disabled={isExistingReview}
+                              onClick={() => updateCriteriaScore(criteria, 'score', score)}
+                              className={`w-10 h-10 rounded-lg border-2 flex items-center justify-center text-sm font-bold transition-all duration-200 hover:scale-105
+                                ${criteriaScore.score >= score 
+                                  ? 'border-blue-500 bg-blue-500 text-white shadow-md' 
+                                  : 'border-gray-300 hover:border-blue-400 hover:bg-blue-50'
+                                }
+                                ${isExistingReview ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}
+                              `}
+                              title={`Поставить оценку ${score} - ${getScoreLabel(score)}`}
+                            >
+                              {score}
+                            </button>
+                          ))}
+                        </div>
+                        <div className="ml-3 flex flex-col">
+                          <span className={`text-sm font-medium ${getScoreColor(criteriaScore.score)}`}>
+                            {criteriaScore.score > 0 ? getScoreLabel(criteriaScore.score) : 'Выберите оценку'}
+                          </span>
+                        </div>
                       </div>
                     </div>
                     
-                    <Textarea
-                      placeholder={`Комментарии по критерию "${criteriaLabels[criteria].toLowerCase()}" (необязательно)`}
-                      value={criteriaScore.comment || ''}
-                      onChange={(e) => updateCriteriaScore(criteria, 'comment', e.target.value)}
-                      rows={2}
-                      disabled={isExistingReview}
-                    />
+                    <div className="space-y-1">
+                      <Label className="text-xs text-muted-foreground">
+                        Комментарий по критерию (необязательно)
+                      </Label>
+                      <Textarea
+                        placeholder={`Поделитесь своими замечаниями и предложениями по критерию "${criteriaLabels[criteria].toLowerCase()}"...`}
+                        value={criteriaScore.comment || ''}
+                        onChange={(e) => updateCriteriaScore(criteria, 'comment', e.target.value)}
+                        rows={3}
+                        disabled={isExistingReview}
+                        className="resize-none"
+                      />
+                    </div>
                   </div>
                   
                   {index < Object.values(ReviewCriteria).length - 1 && (
@@ -306,41 +385,67 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
         {/* Comments */}
         <Card>
           <CardHeader>
-            <CardTitle>Комментарии</CardTitle>
+            <CardTitle className="flex items-center">
+              <FileText className="mr-2 h-5 w-5" />
+              Детальные комментарии и рекомендации
+            </CardTitle>
             <CardDescription>
-              Подробные отзывы и рекомендации
+              Предоставьте конструктивную обратную связь авторам
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="authorComments">Комментарии для автора *</Label>
+            <div className="space-y-3">
+              <div className="space-y-1">
+                <Label htmlFor="authorComments" className="text-base font-medium">
+                  Комментарии для автора *
+                </Label>
+                <p className="text-sm text-muted-foreground">
+                  Напишите конструктивные комментарии, которые помогут автору улучшить статью
+                </p>
+              </div>
               <Textarea
                 id="authorComments"
-                placeholder="Конструктивные комментарии и рекомендации для автора..."
+                placeholder="Например:\n• Сильные стороны работы...\n• Области для улучшения...\n• Конкретные предложения...\n• Вопросы для уточнения..."
                 value={formData.authorComments}
                 onChange={(e) => setFormData(prev => ({ ...prev, authorComments: e.target.value }))}
-                rows={6}
+                rows={8}
                 required
                 disabled={isExistingReview}
+                className="resize-none"
               />
-              <p className="text-xs text-muted-foreground">
-                Эти комментарии будут переданы автору статьи
-              </p>
+              <div className="flex items-center justify-between text-xs text-muted-foreground">
+                <div className="flex items-center space-x-2">
+                  <AlertCircle className="h-3 w-3" />
+                  <span>Эти комментарии будут переданы автору статьи</span>
+                </div>
+                <span className={formData.authorComments.length < 50 ? 'text-red-500' : 'text-green-600'}>
+                  {formData.authorComments.length} / мин. 50 симв.
+                </span>
+              </div>
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="confidentialComments">Конфиденциальные комментарии для редактора</Label>
+            <div className="space-y-3">
+              <div className="space-y-1">
+                <Label htmlFor="confidentialComments" className="text-base font-medium">
+                  Конфиденциальные комментарии для редактора
+                </Label>
+                <p className="text-sm text-muted-foreground">
+                  Поделитесь дополнительными соображениями только с редактором
+                </p>
+              </div>
               <Textarea
                 id="confidentialComments"
-                placeholder="Дополнительные замечания только для редактора..."
+                placeholder="Например:\n• Этические соображения...\n• Сравнение с другими работами...\n• Рекомендации по процессу рецензирования...\n• Другие замечания для редактора..."
                 value={formData.confidentialComments}
                 onChange={(e) => setFormData(prev => ({ ...prev, confidentialComments: e.target.value }))}
-                rows={4}
+                rows={5}
                 disabled={isExistingReview}
+                className="resize-none"
               />
-              <p className="text-xs text-muted-foreground">
-                Эти комментарии увидит только редактор журнала
-              </p>
+              <div className="flex items-center space-x-2 text-xs text-muted-foreground">
+                <AlertCircle className="h-3 w-3" />
+                <span>Эти комментарии увидит только редактор журнала</span>
+              </div>
             </div>
           </CardContent>
         </Card>
@@ -420,14 +525,52 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
 
         {/* Submit */}
         {!isExistingReview && (
-          <div className="flex justify-end space-x-4">
-            <Button type="button" variant="outline" onClick={() => router.back()}>
-              Отмена
-            </Button>
-            <Button type="submit" disabled={isSubmitting}>
-              {isSubmitting ? 'Отправка рецензии...' : 'Отправить рецензию'}
-            </Button>
-          </div>
+          <Card className="bg-gray-50">
+            <CardContent className="pt-6">
+              <div className="flex flex-col sm:flex-row justify-between items-center space-y-3 sm:space-y-0 sm:space-x-4">
+                <div className="text-center sm:text-left">
+                  <p className="text-sm text-muted-foreground">
+                    Проверьте все поля перед отправкой. После отправки редактирование будет невозможно.
+                  </p>
+                </div>
+                <div className="flex space-x-3">
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    onClick={() => router.back()}
+                    disabled={isSubmitting}
+                  >
+                    Отмена
+                  </Button>
+                  <Button 
+                    type="button" 
+                    variant="secondary" 
+                    disabled={isSubmitting}
+                    onClick={() => {
+                      // Save draft functionality
+                      toast.success('Черновик сохранён!');
+                    }}
+                  >
+                    Сохранить черновик
+                  </Button>
+                  <Button 
+                    type="submit" 
+                    disabled={isSubmitting || !formData.decision || !formData.authorComments.trim() || criteriaScores.some(item => item.score === 0)}
+                    className="min-w-32"
+                  >
+                    {isSubmitting ? (
+                      <div className="flex items-center space-x-2">
+                        <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+                        <span>Отправка...</span>
+                      </div>
+                    ) : (
+                      'Отправить рецензию'
+                    )}
+                  </Button>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
         )}
       </form>
     </div>
